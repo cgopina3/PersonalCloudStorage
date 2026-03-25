@@ -1,0 +1,6 @@
+2026-03-25 08:44:38 - Starting sync operation...
+2026-03-25 08:44:38 - DRY RUN MODE - No actual changes will be made
+2026-03-25 08:44:38 - Executing: rclone move gdrive_crypt: /local/data --delete-empty-src-dirs --log-file C:\GopinathC\DevSpace\Gmail-cleanup\private-cloud-gateway\scripts\..\vault\logs\sync_20260325_084438.log --log-level INFO --dry-run
+2026/03/25 08:44:38 CRITICAL: Failed to create file system for "gdrive_crypt:": didn't find section in config file ("gdrive_crypt")
+2026-03-25 08:44:38 - Sync failed with exit code 1
+2026-03-25 08:44:38 - Error output: 

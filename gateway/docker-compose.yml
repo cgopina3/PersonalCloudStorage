@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  nextcloud:
+    image: nextcloud:latest
+    container_name: private-cloud-nextcloud
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"  # Bind to localhost only for security
+    volumes:
+      - ../vault/data:/var/www/html/data
+      - nextcloud_config:/var/www/html/config
+      - nextcloud_apps:/var/www/html/apps
+    environment:
+      - NEXTCLOUD_ADMIN_USER=admin
+      - NEXTCLOUD_ADMIN_PASSWORD=changeme123
+      - NEXTCLOUD_TRUSTED_DOMAINS=localhost 127.0.0.1
+      - NEXTCLOUD_OVERWRITEPROTOCOL=https  # Force HTTPS
+      - NEXTCLOUD_DEFAULT_PHONE_REGION=US
+    depends_on:
+      - db
+    networks:
+      - private_network
+
+  db:
+    image: mariadb:10.6
+    container_name: private-cloud-db
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_PASSWORD=nextcloudpassword
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+    networks:
+      - private_network
+
+networks:
+  private_network:
+    driver: bridge
+    internal: true  # No external access to the network
+
+volumes:
+  nextcloud_config:
+  nextcloud_apps:
+  db_data:
